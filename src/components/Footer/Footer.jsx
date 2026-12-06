@@ -19,7 +19,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#0D291D] text-[#FAF8F3] pt-16 pb-8 border-t border-[#1C4D37] mt-auto">
+    <footer className="bg-[#0A3427] text-[#FAF8F4] pt-16 pb-8 border-t border-[#165441] mt-auto">
       <div className="container">
         
         {/* Top Feature Bar */}

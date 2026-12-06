@@ -8,39 +8,43 @@ export const categories = [
   },
   {
     id: "floor-surface",
-    name: "Floor & Surface Care",
+    name: "Floor & Surface",
     count: 2,
     icon: "Sparkles",
-    tagline: "Streak-free, 99.9% germ-free floors",
-    image: "/images/products/floor-cleaner-lime.jpg",
-    accent: "#20593E"
+    tagline: "Streak-free, pet & kid safe shine",
+    image: "/images/products/studio-floor-lime.jpg",
+    accent: "#1B6B50",
+    pastelBg: "#EAF5EF"
   },
   {
     id: "toilet-bathroom",
-    name: "Toilet & Bathroom",
+    name: "Toilet & Bath",
     count: 2,
     icon: "ShieldCheck",
-    tagline: "10X deep disinfectant power with mint",
-    image: "/images/products/toilet-cleaner-mint.jpg",
-    accent: "#006699"
+    tagline: "10X active shield, zero harsh fumes",
+    image: "/images/products/studio-toilet-mint.jpg",
+    accent: "#16689E",
+    pastelBg: "#EAF3FA"
   },
   {
     id: "personal-care",
-    name: "Personal Care",
+    name: "Hand & Personal",
     count: 2,
     icon: "Heart",
-    tagline: "pH-balanced, skin-loving botanical formulas",
-    image: "/images/products/hand-wash-orange.jpg",
-    accent: "#D35E35"
+    tagline: "pH 5.5 skin-loving botanical wash",
+    image: "/images/products/studio-hand-orange.jpg",
+    accent: "#D95D39",
+    pastelBg: "#FFF1EA"
   },
   {
     id: "kitchen-utensils",
-    name: "Kitchen & Utensils",
+    name: "Dish & Kitchen",
     count: 2,
     icon: "Utensils",
-    tagline: "Cuts tough grease naturally with lime oils",
-    image: "/images/products/dish-wash-lime.jpg",
-    accent: "#DDA133"
+    tagline: "Cuts tough grease with cold-pressed lime",
+    image: "/images/products/studio-dish-lime.jpg",
+    accent: "#C98A1A",
+    pastelBg: "#FFF8E6"
   }
 ];
 
@@ -49,7 +53,7 @@ export const products = [
     id: "floor-cleaner-lime",
     name: "BioCleanup Floor Cleaner",
     subtitle: "Lime Flavour • Pure & Powerful",
-    category: "Floor & Surface Care",
+    category: "Floor & Surface",
     categoryId: "floor-surface",
     price: 90,
     originalPrice: 110,
@@ -57,8 +61,11 @@ export const products = [
     netVol: "200ml",
     rating: 4.8,
     reviewsCount: 342,
-    image: "/images/products/floor-cleaner-lime.jpg",
+    image: "/images/products/studio-floor-lime.jpg",
+    pastelBg: "#EFF7F2",
+    accentColor: "#1B6B50",
     images: [
+      "/images/products/studio-floor-lime.jpg",
       "/images/products/floor-cleaner-lime.jpg",
       "/images/products/biocleanup-labels-full.jpg"
     ],
@@ -100,7 +107,7 @@ export const products = [
     id: "floor-cleaner-lavender-1l",
     name: "BioCleanup Floor Cleaner (Lavender 1L)",
     subtitle: "Lavender Shine • 1 Litre Mega Pack",
-    category: "Floor & Surface Care",
+    category: "Floor & Surface",
     categoryId: "floor-surface",
     price: 180,
     originalPrice: 220,
@@ -108,10 +115,13 @@ export const products = [
     netVol: "1L",
     rating: 4.9,
     reviewsCount: 295,
-    image: "/images/products/biocleanup-labels-full.jpg",
+    image: "/images/products/studio-floor-lavender.jpg",
+    pastelBg: "#F5F0FA",
+    accentColor: "#6B469B",
     images: [
+      "/images/products/studio-floor-lavender.jpg",
       "/images/products/biocleanup-labels-full.jpg",
-      "/images/products/floor-cleaner-lime.jpg"
+      "/images/products/studio-floor-lime.jpg"
     ],
     inStock: true,
     stock: 60,
@@ -149,7 +159,7 @@ export const products = [
     id: "toilet-cleaner-mint",
     name: "BioCleanup Toilet Cleaner",
     subtitle: "Fresh Mint • 10X Protection",
-    category: "Toilet & Bathroom",
+    category: "Toilet & Bath",
     categoryId: "toilet-bathroom",
     price: 90,
     originalPrice: 110,
@@ -157,8 +167,11 @@ export const products = [
     netVol: "500ml",
     rating: 4.9,
     reviewsCount: 489,
-    image: "/images/products/toilet-cleaner-mint.jpg",
+    image: "/images/products/studio-toilet-mint.jpg",
+    pastelBg: "#EDF5FB",
+    accentColor: "#14689E",
     images: [
+      "/images/products/studio-toilet-mint.jpg",
       "/images/products/toilet-cleaner-mint.jpg",
       "/images/products/biocleanup-labels-full.jpg"
     ],
@@ -198,7 +211,7 @@ export const products = [
     id: "toilet-cleaner-10x",
     name: "BioCleanup Toilet Cleaner (Max 10X)",
     subtitle: "Heavy Duty • 500ml Value Pack",
-    category: "Toilet & Bathroom",
+    category: "Toilet & Bath",
     categoryId: "toilet-bathroom",
     price: 120,
     originalPrice: 150,
@@ -206,10 +219,13 @@ export const products = [
     netVol: "500ml",
     rating: 5.0,
     reviewsCount: 612,
-    image: "/images/products/toilet-cleaner-10x.jpg",
+    image: "/images/products/studio-toilet-10x.jpg",
+    pastelBg: "#E9F2FA",
+    accentColor: "#0E4C8A",
     images: [
+      "/images/products/studio-toilet-10x.jpg",
       "/images/products/toilet-cleaner-10x.jpg",
-      "/images/products/toilet-cleaner-mint.jpg"
+      "/images/products/studio-toilet-mint.jpg"
     ],
     inStock: true,
     stock: 55,
@@ -248,7 +264,7 @@ export const products = [
     id: "hand-wash-lime",
     name: "BioCleanup Hand Wash (Lime Flavour)",
     subtitle: "Zesty Lime • Gentle Yet Effective",
-    category: "Personal Care",
+    category: "Hand & Personal",
     categoryId: "personal-care",
     price: 110,
     originalPrice: 135,
@@ -256,10 +272,13 @@ export const products = [
     netVol: "250ml",
     rating: 4.9,
     reviewsCount: 412,
-    image: "/images/products/biocleanup-labels-full.jpg",
+    image: "/images/products/studio-hand-lime.jpg",
+    pastelBg: "#EEF7F0",
+    accentColor: "#257A4B",
     images: [
+      "/images/products/studio-hand-lime.jpg",
       "/images/products/biocleanup-labels-full.jpg",
-      "/images/products/hand-wash-orange.jpg"
+      "/images/products/studio-hand-orange.jpg"
     ],
     inStock: true,
     stock: 75,
@@ -300,7 +319,7 @@ export const products = [
     id: "hand-wash-orange",
     name: "BioCleanup Hand Wash (Orange)",
     subtitle: "Sweet Orange • pH Balanced",
-    category: "Personal Care",
+    category: "Hand & Personal",
     categoryId: "personal-care",
     price: 110,
     originalPrice: 135,
@@ -308,8 +327,11 @@ export const products = [
     netVol: "200ml",
     rating: 4.9,
     reviewsCount: 524,
-    image: "/images/products/hand-wash-orange.jpg",
+    image: "/images/products/studio-hand-orange.jpg",
+    pastelBg: "#FFF3EB",
+    accentColor: "#D9622B",
     images: [
+      "/images/products/studio-hand-orange.jpg",
       "/images/products/hand-wash-orange.jpg",
       "/images/products/biocleanup-labels-full.jpg"
     ],
@@ -353,7 +375,7 @@ export const products = [
     id: "dish-wash-lime",
     name: "BioCleanup Dish Wash (200ml)",
     subtitle: "Lime Flavour • Grease Cutting",
-    category: "Kitchen & Utensils",
+    category: "Dish & Kitchen",
     categoryId: "kitchen-utensils",
     price: 80,
     originalPrice: 95,
@@ -361,8 +383,11 @@ export const products = [
     netVol: "200ml",
     rating: 4.8,
     reviewsCount: 390,
-    image: "/images/products/dish-wash-lime.jpg",
+    image: "/images/products/studio-dish-lime.jpg",
+    pastelBg: "#FFFBE9",
+    accentColor: "#C58B16",
     images: [
+      "/images/products/studio-dish-lime.jpg",
       "/images/products/dish-wash-lime.jpg",
       "/images/products/biocleanup-labels-full.jpg"
     ],
@@ -408,7 +433,7 @@ export const products = [
     id: "dish-wash-500ml",
     name: "BioCleanup Dish Wash (500ml Value Pack)",
     subtitle: "Powerful Grease Cutting • Sparkling Clean",
-    category: "Kitchen & Utensils",
+    category: "Dish & Kitchen",
     categoryId: "kitchen-utensils",
     price: 140,
     originalPrice: 170,
@@ -416,10 +441,13 @@ export const products = [
     netVol: "500ml",
     rating: 4.9,
     reviewsCount: 468,
-    image: "/images/products/biocleanup-labels-full.jpg",
+    image: "/images/products/studio-dish-500ml.jpg",
+    pastelBg: "#FFF8E7",
+    accentColor: "#B87A14",
     images: [
+      "/images/products/studio-dish-500ml.jpg",
       "/images/products/biocleanup-labels-full.jpg",
-      "/images/products/dish-wash-lime.jpg"
+      "/images/products/studio-dish-lime.jpg"
     ],
     inStock: true,
     stock: 50,

@@ -7,125 +7,125 @@ import {
   Menu, 
   X, 
   Sparkles, 
-  Leaf, 
-  ShieldCheck, 
-  ChevronDown 
+  ShieldCheck
 } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 
 export default function Navbar() {
-  const { currentPage, navigateTo, setIsSearchOpen, isMobileMenuOpen, setIsMobileMenuOpen } = useNavigation();
+  const { currentPage, pageParams, navigateTo, setIsSearchOpen, isMobileMenuOpen, setIsMobileMenuOpen } = useNavigation();
   const { totalCount, subtotal, setIsCartOpen } = useCart();
   const { wishlistCount } = useWishlist();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { id: 'home', label: 'Home' },
-    { id: 'shop', label: 'Shop All' },
-    { id: 'about', label: 'Our Story' },
-    { id: 'sustainability', label: 'Sustainability' },
-    { id: 'account', label: 'My Orders' }
+  const navItems = [
+    { id: 'home', label: 'Home', action: () => navigateTo('home') },
+    { id: 'shop-all', label: 'Shop All', action: () => navigateTo('shop', { category: 'all' }), active: currentPage === 'shop' && (!pageParams?.category || pageParams?.category === 'all') },
+    { id: 'floor-surface', label: 'Floor Care', action: () => navigateTo('shop', { category: 'floor-surface' }), active: currentPage === 'shop' && pageParams?.category === 'floor-surface' },
+    { id: 'kitchen-utensils', label: 'Dish & Kitchen', action: () => navigateTo('shop', { category: 'kitchen-utensils' }), active: currentPage === 'shop' && pageParams?.category === 'kitchen-utensils' },
+    { id: 'toilet-bathroom', label: 'Toilet & Bath', action: () => navigateTo('shop', { category: 'toilet-bathroom' }), active: currentPage === 'shop' && pageParams?.category === 'toilet-bathroom' },
+    { id: 'personal-care', label: 'Hand Wash', action: () => navigateTo('shop', { category: 'personal-care' }), active: currentPage === 'shop' && pageParams?.category === 'personal-care' },
+    { id: 'sustainability', label: 'Our Science', action: () => navigateTo('sustainability'), active: currentPage === 'sustainability' },
+    { id: 'about', label: 'Our Story', action: () => navigateTo('about'), active: currentPage === 'about' },
+  ];
+
+  const announcementItems = [
+    "FREE SHIPPING ON ORDERS ABOVE ₹499",
+    "USE CODE BIOFIRST FOR 15% OFF YOUR FIRST ORDER",
+    "100% PLANT-DERIVED • KID & PET SAFE FORMULAS",
+    "ZERO CHLORINE • ZERO PARABENS • ZERO PHOSPHATES"
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full transition-all duration-300">
-      {/* Announcement Bar */}
-      <div 
-        style={{ 
-          background: 'linear-gradient(90deg, #0D291D 0%, #143D2B 50%, #20593E 100%)',
-          color: '#FAF8F3' 
-        }} 
-        className="text-[11px] sm:text-xs py-2 px-3 text-center font-medium tracking-wide flex items-center justify-center gap-2 overflow-hidden shadow-inner w-full"
-      >
-        <span className="flex items-center gap-1.5 opacity-90 truncate">
-          <Sparkles size={12} className="text-emerald-300 shrink-0" />
-          <span className="font-semibold text-emerald-200">100% Plant-Derived</span>
-        </span>
-        <span className="opacity-40">•</span>
-        <span className="truncate">Free Shipping &gt; ₹499</span>
-        <span className="opacity-40 hidden sm:inline">•</span>
-        <span className="hidden sm:inline bg-emerald-800/80 text-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-600/40">
-          CODE: BIOFIRST (-15%)
-        </span>
+      {/* Koparo-style High-Contrast Scrolling Announcement Bar */}
+      <div className="bg-[#0F4C3A] text-white text-[11px] sm:text-xs py-2 overflow-hidden border-b border-[#1A644E]">
+        <div className="animate-marquee flex items-center gap-8 whitespace-nowrap font-semibold tracking-wider">
+          {[...announcementItems, ...announcementItems].map((text, idx) => (
+            <span key={idx} className="inline-flex items-center gap-2.5">
+              <Sparkles size={12} className="text-[#F8B69E] shrink-0" />
+              <span>{text}</span>
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E86246]" />
+            </span>
+          ))}
+        </div>
       </div>
 
-      {/* Main Navbar */}
+      {/* Main D2C Navbar */}
       <nav 
         className={`w-full transition-all duration-300 ${
           isScrolled 
-            ? 'glass-nav shadow-sm py-3' 
-            : 'bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#E5DFD3]/70 py-4'
+            ? 'glass-nav shadow-sm py-2.5' 
+            : 'bg-white/95 backdrop-blur-md border-b border-[#EAE4D8] py-3.5'
         }`}
       >
-        <div className="container flex items-center justify-between">
+        <div className="container flex items-center justify-between gap-3">
           
-          {/* Left: Mobile Menu Button & Brand Logo */}
-          <div className="flex items-center gap-3">
+          {/* Left: Mobile Menu Toggle & Brand Logo */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-emerald-950 hover:bg-emerald-50 transition"
+              className="lg:hidden p-2 rounded-xl text-[#0F4C3A] hover:bg-[#EFF6F2] transition"
               aria-label="Toggle Menu"
             >
               {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
 
-            {/* Logo */}
             <button 
               onClick={() => navigateTo('home')} 
-              className="flex items-center text-left group"
+              className="flex items-center gap-2 text-left group"
             >
               <img 
                 src="/images/biocleanup-logo.jpg" 
                 alt="BioCleanup - Pure & Powerful" 
-                className="h-9 sm:h-11 object-contain hover:scale-105 transition-transform duration-200 rounded-lg"
+                className="h-9 sm:h-11 object-contain hover:scale-[1.03] transition-transform duration-200 rounded-lg"
               />
             </button>
           </div>
 
-          {/* Center: Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-1 font-medium text-[15px] text-[#2F3E36]">
-            {navLinks.map((link) => {
-              const isActive = currentPage === link.id;
+          {/* Center: Clean Category-First Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-0.5 font-semibold text-[13.5px] text-[#2B3B33]">
+            {navItems.map((item) => {
+              const isActive = item.id === 'home' ? currentPage === 'home' : item.active;
               return (
                 <button
-                  key={link.id}
-                  onClick={() => navigateTo(link.id)}
-                  className={`px-4 py-2 rounded-full transition-all duration-200 relative ${
+                  key={item.id}
+                  onClick={item.action}
+                  className={`px-3.5 py-2 rounded-full transition-all duration-200 relative whitespace-nowrap ${
                     isActive
-                      ? 'text-[#143D2B] font-bold bg-[#EBF5EE]'
-                      : 'hover:text-[#143D2B] hover:bg-[#FAF8F3]/80'
+                      ? 'text-[#0F4C3A] font-bold bg-[#EFF6F2]'
+                      : 'hover:text-[#0F4C3A] hover:bg-[#FAF8F4]'
                   }`}
                 >
-                  {link.label}
+                  {item.label}
                   {isActive && (
-                    <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#143D2B]" />
+                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#E86246]" />
                   )}
                 </button>
               );
             })}
           </div>
 
-          {/* Right: Actions (Search, Wishlist, Account, Cart) */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Search Trigger */}
+          {/* Right: Utility Actions */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Search Pill */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="flex items-center gap-2 px-3 py-2 rounded-full bg-white/80 hover:bg-white text-[#475850] border border-[#E5DFD3] text-sm shadow-xs transition group"
+              className="flex items-center gap-2 px-3 py-2 rounded-full bg-[#FAF8F4] hover:bg-[#EFF6F2] text-[#4A5B53] border border-[#EAE4D8] text-xs font-medium transition group"
               title="Search products (Ctrl+K)"
             >
-              <Search size={17} className="text-[#6E8276] group-hover:text-[#143D2B] transition" />
-              <span className="hidden md:inline text-xs font-medium text-[#7A8E84]">Search clean products...</span>
-              <kbd className="hidden lg:inline text-[10px] bg-[#FAF8F3] px-1.5 py-0.5 rounded text-[#7A8E84] border border-[#E5DFD3]">
+              <Search size={16} className="text-[#5A6B63] group-hover:text-[#0F4C3A] transition" />
+              <span className="hidden xl:inline text-[#76887F]">Search cleaners...</span>
+              <kbd className="hidden xl:inline text-[10px] bg-white px-1.5 py-0.5 rounded text-[#76887F] border border-[#EAE4D8]">
                 ⌘K
               </kbd>
             </button>
@@ -133,13 +133,13 @@ export default function Navbar() {
             {/* Wishlist */}
             <button
               onClick={() => navigateTo('wishlist')}
-              className="relative p-2.5 rounded-full text-[#2F3E36] hover:bg-emerald-50/80 transition"
+              className="relative p-2.5 rounded-full text-[#2B3B33] hover:bg-[#EFF6F2] transition"
               aria-label="Wishlist"
               title="My Wishlist"
             >
-              <Heart size={20} className={wishlistCount > 0 ? "fill-rose-500 text-rose-500" : ""} />
+              <Heart size={19} className={wishlistCount > 0 ? "fill-[#E86246] text-[#E86246]" : ""} />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow-xs animate-scale">
+                <span className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 rounded-full bg-[#E86246] text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
                   {wishlistCount}
                 </span>
               )}
@@ -148,23 +148,23 @@ export default function Navbar() {
             {/* Account */}
             <button
               onClick={() => navigateTo('account')}
-              className="hidden sm:flex p-2.5 rounded-full text-[#2F3E36] hover:bg-emerald-50/80 transition"
+              className="hidden sm:flex p-2.5 rounded-full text-[#2B3B33] hover:bg-[#EFF6F2] transition"
               aria-label="User Account"
               title="My Account & Orders"
             >
-              <User size={20} />
+              <User size={19} />
             </button>
 
-            {/* Cart Trigger */}
+            {/* Cart Pill */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="flex items-center gap-2.5 bg-[#143D2B] hover:bg-[#20593E] text-white px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-md shadow-emerald-950/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="flex items-center gap-2 bg-[#0F4C3A] hover:bg-[#196B52] text-white px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-md shadow-[#0F4C3A]/15 transition-all hover:scale-[1.02] active:scale-[0.98]"
               aria-label="Shopping Cart"
             >
               <div className="relative">
-                <ShoppingBag size={18} />
+                <ShoppingBag size={17} />
                 {totalCount > 0 && (
-                  <span className="absolute -top-2 -right-2.5 w-4.5 h-4.5 rounded-full bg-[#DDA133] text-[#0D291D] text-[10px] font-extrabold flex items-center justify-center shadow-xs">
+                  <span className="absolute -top-2 -right-2.5 w-4.5 h-4.5 rounded-full bg-[#E86246] text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs">
                     {totalCount}
                   </span>
                 )}
@@ -180,58 +180,61 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-[96px] z-40 bg-[#FAF8F3]/95 backdrop-blur-lg border-t border-[#E5DFD3] flex flex-col justify-between p-6 animate-slide-up overflow-y-auto">
-          <div className="flex flex-col gap-2">
-            <span className="text-xs uppercase font-bold tracking-wider text-[#7A8E84] px-4 py-1">
-              Menu Navigation
+        <div className="lg:hidden fixed inset-0 top-[92px] z-40 bg-white/98 backdrop-blur-xl border-t border-[#EAE4D8] flex flex-col justify-between p-5 animate-slide-up overflow-y-auto">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[11px] uppercase font-bold tracking-wider text-[#76887F] px-3 py-1">
+              Shop By Category
             </span>
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => navigateTo(link.id)}
-                className={`text-left text-lg font-semibold px-4 py-3 rounded-2xl transition flex items-center justify-between ${
-                  currentPage === link.id
-                    ? 'bg-[#EBF5EE] text-[#143D2B]'
-                    : 'text-[#2F3E36] hover:bg-white'
-                }`}
-              >
-                {link.label}
-                <span className="text-sm opacity-40">→</span>
-              </button>
-            ))}
+            {navItems.map((item) => {
+              const isActive = item.id === 'home' ? currentPage === 'home' : item.active;
+              return (
+                <button
+                  key={item.id}
+                  onClick={item.action}
+                  className={`text-left text-base font-semibold px-4 py-3 rounded-2xl transition flex items-center justify-between ${
+                    isActive
+                      ? 'bg-[#EFF6F2] text-[#0F4C3A] font-bold'
+                      : 'text-[#2B3B33] hover:bg-[#FAF8F4]'
+                  }`}
+                >
+                  {item.label}
+                  <span className="text-xs opacity-50">→</span>
+                </button>
+              );
+            })}
 
-            <div className="border-t border-[#E5DFD3] my-2 pt-3 flex flex-col gap-2">
+            <div className="border-t border-[#EAE4D8] my-2 pt-3 flex flex-col gap-1.5">
               <button
                 onClick={() => navigateTo('wishlist')}
-                className="text-left text-base font-medium px-4 py-2.5 rounded-xl hover:bg-white flex items-center justify-between text-[#2F3E36]"
+                className="text-left text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#FAF8F4] flex items-center justify-between text-[#2B3B33]"
               >
                 <span className="flex items-center gap-2">
-                  <Heart size={18} className="text-rose-500" /> Wishlist
+                  <Heart size={17} className="text-[#E86246]" /> Wishlist
                 </span>
-                <span className="text-xs font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold bg-[#FFF1ED] text-[#D94E32] px-2.5 py-0.5 rounded-full">
                   {wishlistCount} items
                 </span>
               </button>
 
               <button
                 onClick={() => navigateTo('account')}
-                className="text-left text-base font-medium px-4 py-2.5 rounded-xl hover:bg-white flex items-center justify-between text-[#2F3E36]"
+                className="text-left text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#FAF8F4] flex items-center justify-between text-[#2B3B33]"
               >
                 <span className="flex items-center gap-2">
-                  <User size={18} className="text-emerald-700" /> Account &amp; Order History
+                  <User size={17} className="text-[#0F4C3A]" /> Account &amp; Order History
                 </span>
-                <span className="text-xs text-[#7A8E84]">Manage</span>
+                <span className="text-xs text-[#76887F]">Manage</span>
               </button>
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded-2xl border border-[#E5DFD3] shadow-xs mt-6">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#143D2B] mb-1">
-              <ShieldCheck size={16} className="text-emerald-600" />
-              100% Satisfaction Guarantee
+          <div className="bg-[#EFF6F2] p-4 rounded-2xl border border-[#D4E8DD] mt-6">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0F4C3A] mb-1">
+              <ShieldCheck size={16} className="text-[#196B52]" />
+              Kid &amp; Pet Safe Clean Promise
             </div>
-            <p className="text-xs text-[#7A8E84]">
-              Clean home, zero toxic residue. 7-day hassle-free replacement on any leakage or transit damage.
+            <p className="text-xs text-[#4A5B53]">
+              Plant-powered cleaning with zero harsh fumes. Free shipping above ₹499 across India.
             </p>
           </div>
         </div>

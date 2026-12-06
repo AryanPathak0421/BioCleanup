@@ -49,10 +49,13 @@ export default function QuickViewModal() {
         </button>
 
         {/* Left: Product Image Box */}
-        <div className="w-full md:w-1/2 bg-[#FAF8F3] p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#E5DFD3] relative">
+        <div
+          style={{ backgroundColor: quickViewProduct.pastelBg || '#FAF8F4' }}
+          className="w-full md:w-1/2 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#EAE4D8] relative"
+        >
           <div className="absolute top-4 left-4 flex flex-col gap-1.5 items-start">
             <span className="badge badge-leaf">
-              <Sparkles size={11} className="text-emerald-700" />
+              <Sparkles size={11} className="text-[#0F4C3A]" />
               100% Bio-Active
             </span>
             {quickViewProduct.discount > 0 && (
@@ -62,15 +65,15 @@ export default function QuickViewModal() {
             )}
           </div>
 
-          <div className="w-full h-64 md:h-80 flex items-center justify-center p-4">
+          <div className="w-full h-64 md:h-80 flex items-center justify-center p-3">
             <img
               src={quickViewProduct.image}
               alt={quickViewProduct.name}
-              className="max-h-full max-w-full object-contain drop-shadow-md"
+              className="max-h-full max-w-full object-contain rounded-2xl drop-shadow-lg"
             />
           </div>
 
-          <span className="text-[11px] font-semibold text-[#7A8E84] mt-2">
+          <span className="text-[11px] font-semibold text-[#5A6B63] mt-2">
             Net Volume: {quickViewProduct.netVol}
           </span>
         </div>

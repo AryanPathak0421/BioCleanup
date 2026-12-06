@@ -42,6 +42,20 @@ export default function ProductDetailsPage() {
 
   const product = products.find((p) => p.id === pageParams?.productId) || products[0];
   const isFavorited = isInWishlist(product.id);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    setSelectedImageIndex(0);
+    setQuantity(1);
+    setTilt({ x: 0, y: 0 });
+  }, [product.id]);
+
+  const handleViewportMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setTilt({ x: -ny * 7, y: nx * 10 });
+  };
 
   // Reviews matching this product
   const productReviews = mockReviews.filter((r) => r.productId === product.id);
@@ -104,12 +118,17 @@ export default function ProductDetailsPage() {
           {/* Left Column: Image Gallery */}
           <div className="lg:col-span-6 flex flex-col gap-4">
             {/* Primary Image Viewport */}
-            <div className="relative w-full aspect-[4/5] bg-gradient-to-b from-[#F9F7F1] to-[#EFECE5] rounded-3xl border border-[#E5DFD3] flex items-center justify-center p-6 overflow-hidden group">
+            <div
+              onMouseMove={handleViewportMove}
+              onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+              style={{ backgroundColor: selectedImageIndex === 0 ? (product.pastelBg || '#EFF6F2') : '#FAF8F4' }}
+              className="relative w-full aspect-square rounded-3xl border border-[#EAE4D8] flex items-center justify-center p-5 overflow-hidden group perspective-1200 transition-colors duration-300"
+            >
               
               <div className="absolute top-4 left-4 z-10 flex flex-col gap-1.5 items-start">
                 {product.isBestSeller && (
                   <span className="badge badge-leaf">
-                    <Sparkles size={11} className="text-emerald-700" />
+                    <Sparkles size={11} className="text-[#0F4C3A]" />
                     Best Seller
                   </span>
                 )}
@@ -124,7 +143,7 @@ export default function ProductDetailsPage() {
               <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
                 <button
                   onClick={handleShare}
-                  className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#475850] hover:text-[#143D2B] flex items-center justify-center shadow-xs transition"
+                  className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#4A5B53] hover:text-[#0F4C3A] flex items-center justify-center shadow-xs transition"
                   title="Share product"
                 >
                   <Share2 size={16} />
@@ -133,24 +152,27 @@ export default function ProductDetailsPage() {
                   onClick={() => toggleWishlist(product.id)}
                   className={`w-9 h-9 rounded-full flex items-center justify-center shadow-xs transition ${
                     isFavorited
-                      ? 'bg-rose-50 text-rose-500'
-                      : 'bg-white/90 hover:bg-white text-[#475850] hover:text-rose-500'
+                      ? 'bg-[#FFF1ED] text-[#E86246]'
+                      : 'bg-white/90 hover:bg-white text-[#4A5B53] hover:text-[#E86246]'
                   }`}
                   title={isFavorited ? "Saved to wishlist" : "Add to wishlist"}
                 >
-                  <Heart size={18} className={isFavorited ? "fill-rose-500" : ""} />
+                  <Heart size={18} className={isFavorited ? "fill-[#E86246]" : ""} />
                 </button>
               </div>
 
-              {/* Main Product Image */}
+              {/* Main Product Image with 3D tilt */}
               <img
                 src={product.images[selectedImageIndex] || product.image}
                 alt={product.name}
-                className="max-h-[90%] max-w-[90%] object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500"
+                style={{
+                  transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(1.01)`
+                }}
+                className="max-h-[92%] max-w-[92%] object-contain rounded-2xl drop-shadow-xl transition-transform duration-150 ease-out"
               />
 
-              <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#E5DFD3] text-[11px] font-bold text-[#143D2B]">
-                Front Packaging &amp; Label
+              <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-[11px] font-bold text-[#0F4C3A] shadow-2xs">
+                {selectedImageIndex === 0 ? '3D Studio View' : selectedImageIndex === 1 ? 'Front & Back Packaging' : 'Range Label Sheet'}
               </div>
             </div>
 
@@ -160,18 +182,18 @@ export default function ProductDetailsPage() {
                 <button
                   key={idx}
                   onClick={() => setSelectedImageIndex(idx)}
-                  className={`w-20 h-20 rounded-2xl p-1.5 bg-[#FAF8F3] border-2 transition overflow-hidden flex items-center justify-center ${
+                  className={`w-20 h-20 rounded-2xl p-1 bg-[#FAF8F4] border-2 transition overflow-hidden flex items-center justify-center ${
                     selectedImageIndex === idx
-                      ? 'border-[#143D2B] shadow-sm'
-                      : 'border-[#E5DFD3] hover:border-emerald-600/40'
+                      ? 'border-[#0F4C3A] shadow-sm'
+                      : 'border-[#EAE4D8] hover:border-[#0F4C3A]/40'
                   }`}
                 >
-                  <img src={img} alt="thumbnail" className="h-full object-contain" />
+                  <img src={img} alt="thumbnail" className="w-full h-full object-cover rounded-xl" />
                 </button>
               ))}
-              <div className="text-xs text-[#7A8E84] pl-2">
-                <p className="font-semibold text-[#143D2B]">High Resolution Label</p>
-                <p>Authentic BioCleanup Certified Packaging</p>
+              <div className="text-xs text-[#5A6B63] pl-2">
+                <p className="font-semibold text-[#0F4C3A]">Studio + Original Label</p>
+                <p>Switch views to inspect full bottle &amp; back ingredients</p>
               </div>
             </div>
           </div>
