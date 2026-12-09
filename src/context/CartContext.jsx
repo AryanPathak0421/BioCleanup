@@ -9,7 +9,19 @@ export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
     try {
       const saved = localStorage.getItem('biocleanup_cart');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          return parsed
+            .map((item) => {
+              const freshProduct = products.find((p) => p.id === item?.product?.id);
+              return freshProduct
+                ? { ...item, product: freshProduct }
+                : item;
+            })
+            .filter((item) => item && item.product);
+        }
+      }
     } catch {
       // ignore
     }

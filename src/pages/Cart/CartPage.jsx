@@ -112,9 +112,10 @@ export default function CartPage() {
                 <div className="flex items-center gap-4">
                   <div 
                     onClick={() => navigateTo('product', { productId: item.product.id })}
-                    className="w-20 h-24 rounded-2xl bg-[#FAF8F3] border border-[#E5DFD3] p-1.5 flex items-center justify-center shrink-0 cursor-pointer"
+                    style={{ backgroundColor: item.product.pastelBg || '#EFF6F2' }}
+                    className="w-20 h-20 rounded-2xl border border-[#EAE4D8] shrink-0 cursor-pointer overflow-hidden"
                   >
-                    <img src={item.product.image} alt={item.product.name} className="h-full object-contain" />
+                    <img src={item.product.image} alt={item.product.name} className="w-full h-full object-cover" />
                   </div>
 
                   <div>

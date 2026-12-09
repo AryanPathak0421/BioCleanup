@@ -88,7 +88,19 @@ export const OrderProvider = ({ children }) => {
   const [orders, setOrders] = useState(() => {
     try {
       const saved = localStorage.getItem('biocleanup_orders');
-      return saved ? JSON.parse(saved) : initialOrders;
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          return parsed.map((ord) => ({
+            ...ord,
+            items: (ord.items || []).map((item) => {
+              const freshProduct = products.find((p) => p.id === item?.product?.id);
+              return freshProduct ? { ...item, product: freshProduct } : item;
+            })
+          }));
+        }
+      }
+      return initialOrders;
     } catch {
       return initialOrders;
     }
