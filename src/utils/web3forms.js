@@ -1,5 +1,5 @@
 export const WEB3FORMS_ACCESS_KEY =
-  import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || 'dceb3bf6-f156-450a-975e-7d6127a1f46f';
+  import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || '6f39a40e-193d-4ed8-bd85-5385f19cc3e3';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
