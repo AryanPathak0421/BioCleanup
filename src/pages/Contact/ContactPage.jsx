@@ -23,9 +23,9 @@ export default function ContactPage() {
     try {
       await submitWeb3Form({
         subject: selectedProduct
-          ? `Product Enquiry: ${selectedProduct.name} (${selectedProduct.netVol})`
-          : 'General / Wholesale Enquiry — BioCleanup',
-        fromName: 'BioCleanup Contact Form',
+          ? `BioCleanup Product Enquiry - ${selectedProduct.name}`
+          : 'BioCleanup Website Contact Enquiry',
+        fromName: 'BioCleanup Website',
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),

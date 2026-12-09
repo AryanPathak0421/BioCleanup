@@ -49,8 +49,8 @@ export default function ProductEnquiryModal() {
     setIsSubmitting(true);
     try {
       await submitWeb3Form({
-        subject: `Product Enquiry: ${activeProduct.name} (${activeProduct.netVol})`,
-        fromName: 'BioCleanup Product Enquiry',
+        subject: `BioCleanup Product Enquiry - ${activeProduct.name}`,
+        fromName: 'BioCleanup Website',
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),

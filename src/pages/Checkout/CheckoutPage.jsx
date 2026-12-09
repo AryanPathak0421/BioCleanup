@@ -91,8 +91,8 @@ export default function CheckoutPage() {
 
     try {
       await submitWeb3Form({
-        subject: `New Product Enquiry (${cartItems.length} item${cartItems.length > 1 ? 's' : ''}) — ${formData.fullName.trim()}`,
-        fromName: 'BioCleanup Enquiry Bag',
+        subject: `BioCleanup Website Enquiry - ${orderTypeLabel}`,
+        fromName: 'BioCleanup Website',
         name: formData.fullName.trim(),
         email: formData.email.trim(),
         phone: `+91 ${formData.phone.trim()}`,
