@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { X, Heart, ShoppingBag, ArrowRight, ShieldCheck, Check, Sparkles } from 'lucide-react';
+import { X, Heart, ShoppingBag, Check, Sparkles, Mail } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import Rating from '../Rating/Rating';
 
 export default function QuickViewModal() {
-  const { quickViewProduct, setQuickViewProduct, navigateTo } = useNavigation();
+  const { quickViewProduct, setQuickViewProduct, setEnquiryProduct, navigateTo } = useNavigation();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const [qty, setQty] = useState(1);
@@ -176,12 +176,24 @@ export default function QuickViewModal() {
               </button>
             </div>
 
-            <button
-              onClick={handleBuyNow}
-              className="btn btn-accent w-full py-2.5 text-xs font-bold"
-            >
-              Instant Buy Now (₹{quickViewProduct.price * qty})
-            </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                onClick={handleBuyNow}
+                className="btn btn-accent w-full py-2.5 text-xs font-bold"
+              >
+                Instant Buy Now (₹{quickViewProduct.price * qty})
+              </button>
+              <button
+                onClick={() => {
+                  const target = quickViewProduct;
+                  setQuickViewProduct(null);
+                  setEnquiryProduct(target);
+                }}
+                className="btn btn-secondary w-full py-2.5 text-xs font-bold"
+              >
+                <Mail size={14} /> Enquire Now
+              </button>
+            </div>
 
             <button
               onClick={handleViewFullProduct}

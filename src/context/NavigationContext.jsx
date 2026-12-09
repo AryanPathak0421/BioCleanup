@@ -6,6 +6,7 @@ export const NavigationProvider = ({ children }) => {
   const [currentPage, setCurrentPage] = useState('home');
   const [pageParams, setPageParams] = useState({});
   const [quickViewProduct, setQuickViewProduct] = useState(null);
+  const [enquiryProduct, setEnquiryProduct] = useState(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -24,6 +25,8 @@ export const NavigationProvider = ({ children }) => {
         navigateTo,
         quickViewProduct,
         setQuickViewProduct,
+        enquiryProduct,
+        setEnquiryProduct,
         isSearchOpen,
         setIsSearchOpen,
         isMobileMenuOpen,

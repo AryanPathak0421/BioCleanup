@@ -14,7 +14,7 @@ import {
   Plus,
   Minus,
   MessageSquare,
-  ThumbsUp
+  Mail
 } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useCart } from '../../context/CartContext';
@@ -26,7 +26,7 @@ import Rating from '../../components/Rating/Rating';
 import ProductCard from '../../components/ProductCard/ProductCard';
 
 export default function ProductDetailsPage() {
-  const { pageParams, navigateTo } = useNavigation();
+  const { pageParams, navigateTo, setEnquiryProduct } = useNavigation();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { showToast } = useToast();
@@ -292,13 +292,21 @@ export default function ProductDetailsPage() {
                 </button>
               </div>
 
-              {/* Buy Now CTA */}
-              <button
-                onClick={handleBuyNow}
-                className="btn btn-accent w-full py-3 text-sm font-bold shadow-md"
-              >
-                Instant Buy Now
-              </button>
+              {/* Buy Now & Product Enquiry CTAs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  onClick={handleBuyNow}
+                  className="btn btn-accent w-full py-3 text-sm font-bold shadow-md"
+                >
+                  Instant Buy Now
+                </button>
+                <button
+                  onClick={() => setEnquiryProduct(product)}
+                  className="btn btn-secondary w-full py-3 text-sm font-bold"
+                >
+                  <Mail size={16} /> Enquire About Product
+                </button>
+              </div>
 
               {/* Trust badges footer */}
               <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[11px] text-[#5C6E64]">

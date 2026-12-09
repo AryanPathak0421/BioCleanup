@@ -1,20 +1,50 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, ChevronDown, ChevronUp, Loader2, CheckCircle2 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
+import { products } from '../../data/products';
+import { submitWeb3Form } from '../../utils/web3forms';
 
 export default function ContactPage() {
   const { showToast } = useToast();
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', productId: 'all', message: '' });
   const [openFaq, setOpenFaq] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedSuccess, setSubmittedSuccess] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       showToast('Incomplete Form', 'Please fill in your name, email, and message.', 'error');
       return;
     }
-    showToast('Message Sent!', 'Our eco concierge team will reply within 4 business hours.', 'success');
-    setForm({ name: '', email: '', phone: '', message: '' });
+
+    const selectedProduct = products.find((p) => p.id === form.productId);
+    setIsSubmitting(true);
+    try {
+      await submitWeb3Form({
+        subject: selectedProduct
+          ? `Product Enquiry: ${selectedProduct.name} (${selectedProduct.netVol})`
+          : 'General / Wholesale Enquiry — BioCleanup',
+        fromName: 'BioCleanup Contact Form',
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        message: form.message.trim(),
+        extraFields: {
+          'Product of Interest': selectedProduct
+            ? `${selectedProduct.name} (${selectedProduct.netVol} - ₹${selectedProduct.price})`
+            : 'General / Full Range Enquiry'
+        }
+      });
+
+      setSubmittedSuccess(true);
+      showToast('Enquiry Sent!', 'Your inquiry has been delivered to our email via Web3Forms.', 'success');
+      setForm({ name: '', email: '', phone: '', productId: 'all', message: '' });
+    } catch (err) {
+      showToast('Failed to Send', err.message || 'Please try again in a moment.', 'error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const faqs = [
@@ -90,66 +120,100 @@ export default function ContactPage() {
         </div>
 
         {/* Contact Form */}
-        <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-[#E5DFD3] shadow-xs">
-          <h3 className="font-display font-bold text-xl text-[#143D2B] mb-4">
-            Send Us a Message
+        <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-[#EAE4D8] shadow-xs">
+          <h3 className="font-display font-bold text-xl text-[#0F4C3A] mb-4">
+            Send Us a Product or Bulk Enquiry
           </h3>
+
+          {submittedSuccess && (
+            <div className="mb-4 p-4 rounded-2xl bg-[#EFF6F2] border border-[#D4E8DD] flex items-center gap-3 text-xs text-[#0F4C3A]">
+              <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
+              <span>
+                <strong>Enquiry emailed!</strong> Thank you for reaching out — our team has received your enquiry.
+              </span>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-[#475850] block mb-1">Your Full Name *</label>
+              <label className="text-xs font-bold text-[#2B3B33] block mb-1">Your Full Name *</label>
               <input
                 type="text"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="e.g. Meera Nambiar"
-                className="w-full text-xs p-3 rounded-xl border border-[#E5DFD3] bg-[#FAF8F3] focus:border-[#143D2B]"
+                className="w-full text-xs p-3 rounded-xl border border-[#EAE4D8] bg-[#FAF8F4] focus:border-[#0F4C3A] focus:outline-none"
                 required
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-[#475850] block mb-1">Email Address *</label>
+                <label className="text-xs font-bold text-[#2B3B33] block mb-1">Email Address *</label>
                 <input
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="w-full text-xs p-3 rounded-xl border border-[#E5DFD3] bg-[#FAF8F3] focus:border-[#143D2B]"
+                  className="w-full text-xs p-3 rounded-xl border border-[#EAE4D8] bg-[#FAF8F4] focus:border-[#0F4C3A] focus:outline-none"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#475850] block mb-1">Mobile (Optional)</label>
+                <label className="text-xs font-bold text-[#2B3B33] block mb-1">Mobile (Optional)</label>
                 <input
                   type="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+91 9876543210"
-                  className="w-full text-xs p-3 rounded-xl border border-[#E5DFD3] bg-[#FAF8F3] focus:border-[#143D2B]"
+                  className="w-full text-xs p-3 rounded-xl border border-[#EAE4D8] bg-[#FAF8F4] focus:border-[#0F4C3A] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#475850] block mb-1">How can we assist you? *</label>
+              <label className="text-xs font-bold text-[#2B3B33] block mb-1">Product of Interest</label>
+              <select
+                value={form.productId}
+                onChange={(e) => setForm({ ...form, productId: e.target.value })}
+                className="w-full text-xs font-semibold p-3 rounded-xl border border-[#EAE4D8] bg-[#FAF8F4] text-[#0F4C3A] focus:border-[#0F4C3A] focus:outline-none"
+              >
+                <option value="all">General / Complete BioCleanup Range</option>
+                {products.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} — {p.netVol} (₹{p.price})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-[#2B3B33] block mb-1">How can we assist you? *</label>
               <textarea
                 rows={4}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Write your feedback, question, or wholesale inquiry here..."
-                className="w-full text-xs p-3 rounded-xl border border-[#E5DFD3] bg-[#FAF8F3] focus:border-[#143D2B]"
+                placeholder="Write your feedback, product question, or wholesale inquiry here..."
+                className="w-full text-xs p-3 rounded-xl border border-[#EAE4D8] bg-[#FAF8F4] focus:border-[#0F4C3A] focus:outline-none"
                 required
               />
             </div>
 
             <button
               type="submit"
-              className="btn btn-primary btn-lg w-full flex items-center justify-center gap-2 shadow-lg"
+              disabled={isSubmitting}
+              className="btn btn-primary btn-lg w-full flex items-center justify-center gap-2 shadow-lg disabled:opacity-70"
             >
-              Submit Inquiry <Send size={16} />
+              {isSubmitting ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" /> Sending Inquiry...
+                </>
+              ) : (
+                <>
+                  Submit Inquiry <Send size={16} />
+                </>
+              )}
             </button>
           </form>
         </div>

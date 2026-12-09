@@ -8,7 +8,8 @@ import {
   ShieldCheck, 
   Droplets,
   ArrowRight,
-  MoveHorizontal
+  MoveHorizontal,
+  Mail
 } from 'lucide-react';
 import { products } from '../../data/products';
 import { useCart } from '../../context/CartContext';
@@ -24,7 +25,7 @@ const showcaseIds = [
 
 export default function Interactive3DProductStage() {
   const { addToCart } = useCart();
-  const { navigateTo } = useNavigation();
+  const { navigateTo, setEnquiryProduct } = useNavigation();
   const stageRef = useRef(null);
 
   const showcaseProducts = showcaseIds
@@ -317,6 +318,13 @@ export default function Interactive3DProductStage() {
                 className="btn btn-outline"
               >
                 Full Details <ArrowRight size={16} />
+              </button>
+
+              <button
+                onClick={() => setEnquiryProduct(activeProduct)}
+                className="btn btn-secondary"
+              >
+                <Mail size={16} /> Enquire
               </button>
             </div>
           </div>

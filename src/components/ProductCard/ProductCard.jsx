@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Heart, ShoppingBag, Eye, Check, Sparkles } from 'lucide-react';
+import { Heart, ShoppingBag, Eye, Check, Sparkles, Mail } from 'lucide-react';
 import Rating from '../Rating/Rating';
 import { useNavigation } from '../../context/NavigationContext';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 
 export default function ProductCard({ product }) {
-  const { navigateTo, setQuickViewProduct } = useNavigation();
+  const { navigateTo, setQuickViewProduct, setEnquiryProduct } = useNavigation();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const [isAdding, setIsAdding] = useState(false);
@@ -23,6 +23,11 @@ export default function ProductCard({ product }) {
   const handleQuickView = (e) => {
     e.stopPropagation();
     setQuickViewProduct(product);
+  };
+
+  const handleEnquire = (e) => {
+    e.stopPropagation();
+    setEnquiryProduct(product);
   };
 
   const handleToggleWishlist = (e) => {
@@ -79,13 +84,20 @@ export default function ProductCard({ product }) {
           />
         </div>
 
-        {/* Quick View Hover Overlay */}
-        <div className="absolute inset-x-3.5 bottom-3.5 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 hidden sm:block">
+        {/* Quick View & Enquire Hover Overlay */}
+        <div className="absolute inset-x-3.5 bottom-3.5 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 hidden sm:flex gap-2">
           <button
             onClick={handleQuickView}
-            className="w-full py-2.5 rounded-full bg-white/95 hover:bg-white text-[#0F4C3A] backdrop-blur-md text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-md border border-[#EAE4D8] transition"
+            className="flex-1 py-2.5 rounded-full bg-white/95 hover:bg-white text-[#0F4C3A] backdrop-blur-md text-xs font-bold tracking-wide flex items-center justify-center gap-1.5 shadow-md border border-[#EAE4D8] transition"
           >
             <Eye size={14} /> Quick View
+          </button>
+          <button
+            onClick={handleEnquire}
+            className="px-3.5 py-2.5 rounded-full bg-[#0F4C3A]/95 hover:bg-[#0F4C3A] text-white backdrop-blur-md text-xs font-bold flex items-center justify-center gap-1 shadow-md transition"
+            title="Send Product Enquiry"
+          >
+            <Mail size={13} /> Enquire
           </button>
         </div>
       </div>
@@ -137,25 +149,35 @@ export default function ProductCard({ product }) {
             </span>
           </div>
 
-          <button
-            onClick={handleAddToCart}
-            disabled={!product.inStock || isAdding}
-            className={`px-4 py-2.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${
-              isAdding
-                ? 'bg-emerald-600 text-white'
-                : 'bg-[#0F4C3A] hover:bg-[#196B52] text-white shadow-sm'
-            }`}
-          >
-            {isAdding ? (
-              <>
-                <Check size={14} className="stroke-[3]" /> Added
-              </>
-            ) : (
-              <>
-                <ShoppingBag size={14} /> Add
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              onClick={handleEnquire}
+              className="sm:hidden p-2.5 rounded-full border border-[#EAE4D8] bg-[#FAF8F4] text-[#0F4C3A] hover:bg-[#EFF6F2] transition"
+              aria-label="Send Enquiry"
+              title="Send Product Enquiry"
+            >
+              <Mail size={14} />
+            </button>
+            <button
+              onClick={handleAddToCart}
+              disabled={!product.inStock || isAdding}
+              className={`px-4 py-2.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${
+                isAdding
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-[#0F4C3A] hover:bg-[#196B52] text-white shadow-sm'
+              }`}
+            >
+              {isAdding ? (
+                <>
+                  <Check size={14} className="stroke-[3]" /> Added
+                </>
+              ) : (
+                <>
+                  <ShoppingBag size={14} /> Add
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>

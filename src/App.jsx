@@ -11,6 +11,7 @@ import MobileBottomBar from './components/Navbar/MobileBottomBar';
 import CartDrawer from './components/Drawer/CartDrawer';
 import SearchModal from './components/Search/SearchModal';
 import QuickViewModal from './components/Modal/QuickViewModal';
+import ProductEnquiryModal from './components/Modal/ProductEnquiryModal';
 import ToastContainer from './components/Toast/ToastContainer';
 
 import HomePage from './pages/Home/HomePage';
@@ -55,6 +56,7 @@ function AppContent() {
       <CartDrawer />
       <SearchModal />
       <QuickViewModal />
+      <ProductEnquiryModal />
       <ToastContainer />
     </div>
   );
