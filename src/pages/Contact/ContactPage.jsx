@@ -23,18 +23,17 @@ export default function ContactPage() {
     try {
       await submitWeb3Form({
         subject: selectedProduct
-          ? `🌿 Contact Enquiry: ${selectedProduct.name} (${selectedProduct.netVol}) — ${form.name.trim()}`
-          : `🌿 General / Wholesale Enquiry — ${form.name.trim()}`,
-        fromName: 'BioCleanup Contact Desk',
-        replyTo: form.email.trim(),
-        fields: {
-          '🌿 Product of Interest': selectedProduct
-            ? `${selectedProduct.name} (${selectedProduct.netVol} — ₹${selectedProduct.price})`
-            : 'General / Complete BioCleanup Range',
-          '👤 Customer Name': form.name.trim(),
-          '📧 Email': form.email.trim(),
-          '📞 Phone / WhatsApp': form.phone.trim() || 'Not provided',
-          '💬 Message': form.message.trim()
+          ? `Product Enquiry: ${selectedProduct.name} (${selectedProduct.netVol})`
+          : 'General / Wholesale Enquiry — BioCleanup',
+        fromName: 'BioCleanup Contact Form',
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        message: form.message.trim(),
+        extraFields: {
+          'Product of Interest': selectedProduct
+            ? `${selectedProduct.name} (${selectedProduct.netVol} - ₹${selectedProduct.price})`
+            : 'General / Full Range Enquiry'
         }
       });
 

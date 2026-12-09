@@ -49,18 +49,18 @@ export default function ProductEnquiryModal() {
     setIsSubmitting(true);
     try {
       await submitWeb3Form({
-        subject: `🌿 Product Enquiry: ${activeProduct.name} (${activeProduct.netVol}) — ${form.name.trim()}`,
+        subject: `Product Enquiry: ${activeProduct.name} (${activeProduct.netVol})`,
         fromName: 'BioCleanup Product Enquiry',
-        replyTo: form.email.trim(),
-        fields: {
-          '🌿 Selected Product': `${activeProduct.name} (${activeProduct.netVol})`,
-          '💰 Listed Price': `₹${activeProduct.price} (MRP ₹${activeProduct.originalPrice})`,
-          '📦 Estimated Quantity': form.quantity,
-          '👤 Customer Name': form.name.trim(),
-          '📧 Email': form.email.trim(),
-          '📞 Phone / WhatsApp': form.phone.trim() || 'Not provided',
-          '📍 City / State': form.city.trim() || 'Not provided',
-          '💬 Enquiry Message': form.message.trim()
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        message: form.message.trim(),
+        extraFields: {
+          'Product Name': activeProduct.name,
+          'Product Variant': `${activeProduct.subtitle} • ${activeProduct.netVol}`,
+          'Product Price': `₹${activeProduct.price} (MRP ₹${activeProduct.originalPrice})`,
+          'Estimated Quantity': form.quantity,
+          City: form.city.trim() || 'Not specified'
         }
       });
 
