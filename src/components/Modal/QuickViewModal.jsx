@@ -29,15 +29,19 @@ export default function QuickViewModal() {
   };
 
   return (
-    <div className="overlay-backdrop flex items-center justify-center p-4 sm:p-6 z-50">
+    <div
+      className="overlay-backdrop flex items-center justify-center p-4 sm:p-6 z-50"
+      onClick={() => setQuickViewProduct(null)}
+    >
       <div 
-        className="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-[#E5DFD3] overflow-hidden animate-slide-up relative flex flex-col md:flex-row max-h-[90vh]"
+        className="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-[#EAE4D8] overflow-hidden animate-slide-up relative flex flex-col md:flex-row max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={() => setQuickViewProduct(null)}
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 border border-[#E5DFD3] flex items-center justify-center text-[#475850] hover:text-[#143D2B] shadow-xs transition"
+          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/95 border border-[#EAE4D8] flex items-center justify-center text-[#4A5B53] hover:text-[#0F4C3A] hover:bg-[#EFF6F2] shadow-xs transition"
+          aria-label="Close Quick View"
         >
           <X size={18} />
         </button>
@@ -75,15 +79,19 @@ export default function QuickViewModal() {
         {/* Right: Info and Action */}
         <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between overflow-y-auto">
           <div>
-            <div className="flex items-center justify-between text-xs text-[#7A8E84] mb-1">
-              <span className="font-bold text-emerald-800 uppercase tracking-wider">
+            <div className="flex items-center justify-between gap-2 pr-12 text-xs text-[#5A6B63] mb-2">
+              <span className="font-bold text-[#196B52] uppercase tracking-wider truncate">
                 {quickViewProduct.category}
               </span>
               <button
                 onClick={() => toggleWishlist(quickViewProduct.id)}
-                className="flex items-center gap-1 text-xs font-semibold hover:text-rose-600 transition"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold transition shrink-0 ${
+                  isFavorited
+                    ? 'bg-[#FFF1ED] border-[#FAD4C8] text-[#E86246]'
+                    : 'bg-[#FAF8F4] border-[#EAE4D8] text-[#4A5B53] hover:text-[#E86246]'
+                }`}
               >
-                <Heart size={16} className={isFavorited ? "fill-rose-500 text-rose-500" : ""} />
+                <Heart size={13} className={isFavorited ? "fill-[#E86246] text-[#E86246]" : ""} />
                 {isFavorited ? 'Saved' : 'Save'}
               </button>
             </div>
