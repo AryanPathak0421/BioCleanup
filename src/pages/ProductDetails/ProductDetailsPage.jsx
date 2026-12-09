@@ -597,15 +597,15 @@ export default function ProductDetailsPage() {
         <div className="flex items-center gap-2 flex-1 justify-end">
           <button
             onClick={handleAddToCart}
-            className="btn btn-primary btn-sm flex-1 text-xs py-2.5"
+            className="btn btn-secondary btn-sm flex-1 text-xs py-2.5"
           >
-            Add to Cart
+            + Enquiry List
           </button>
           <button
-            onClick={handleBuyNow}
-            className="btn btn-accent btn-sm flex-1 text-xs py-2.5"
+            onClick={() => setEnquiryProduct(product)}
+            className="btn btn-primary btn-sm flex-1 text-xs py-2.5"
           >
-            Buy Now
+            <Mail size={14} /> Enquire Now
           </button>
         </div>
       </div>
