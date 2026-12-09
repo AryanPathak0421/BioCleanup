@@ -4,29 +4,24 @@ export const WEB3FORMS_ACCESS_KEY =
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 /**
- * Submit an enquiry or contact form payload to Web3Forms.
+ * Submit a structured enquiry payload to Web3Forms.
+ * Keeps keys ordered cleanly and avoids duplicate fields in the notification email.
  * @param {Object} payload
  * @returns {Promise<{success: boolean, message: string}>}
  */
 export async function submitWeb3Form({
   subject,
-  fromName = 'BioCleanup Website Enquiry',
-  name,
-  email,
-  phone = '',
-  message,
-  extraFields = {}
+  fromName = 'BioCleanup Storefront',
+  replyTo,
+  fields = {}
 }) {
   const body = {
     access_key: WEB3FORMS_ACCESS_KEY,
     subject,
     from_name: fromName,
-    name,
-    email,
-    ...(phone ? { phone } : {}),
-    message,
+    ...(replyTo ? { replyto: replyTo } : {}),
     botcheck: '',
-    ...extraFields
+    ...fields
   };
 
   const response = await fetch(WEB3FORMS_ENDPOINT, {

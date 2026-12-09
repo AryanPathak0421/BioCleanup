@@ -69,41 +69,43 @@ export default function CheckoutPage() {
   const handleSendEnquiry = async () => {
     setIsProcessing(true);
 
-    const itemsSummary = cartItems
+    const totalUnits = cartItems.reduce((acc, i) => acc + i.quantity, 0);
+    const itemsBlock = cartItems
       .map(
         (item, idx) =>
-          `${idx + 1}. ${item.product.name} (${item.product.netVol}) — Qty: ${item.quantity} — Est. ₹${item.product.price * item.quantity}`
+          `${idx + 1}) ${item.product.name} (${item.product.netVol})\n   Qty: ${item.quantity} × ₹${item.product.price} = ₹${item.product.price * item.quantity}`
       )
-      .join('\n');
+      .join('\n\n');
 
-    const fullMessage = [
-      `Order Type: ${orderTypeLabel}`,
-      `Delivery Location: ${[formData.street, formData.city, formData.state, formData.pincode].filter(Boolean).join(', ')}`,
-      '',
-      'Requested Products:',
-      itemsSummary,
-      '',
-      `Estimated Value: ₹${grandTotal} (Subtotal: ₹${subtotal})`,
-      formData.notes.trim() ? `\nCustomer Notes: ${formData.notes.trim()}` : ''
-    ]
+    const divider = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+    const quoteSummary = [
+      divider,
+      itemsBlock,
+      divider,
+      `Subtotal: ₹${subtotal}`,
+      ...(couponDiscount > 0 ? [`Promo Discount: -₹${couponDiscount}`] : []),
+      `Est. Delivery: ${shipping === 0 ? 'FREE' : `₹${shipping}`}`,
+      `Estimated Quote: ₹${grandTotal} (Enquiry Only — No Online Payment)`
+    ].join('\n');
+
+    const fullLocation = [formData.street, formData.city, formData.state, formData.pincode]
+      .map((v) => v.trim())
       .filter(Boolean)
-      .join('\n');
+      .join(', ');
 
     try {
       await submitWeb3Form({
-        subject: `New Product Enquiry (${cartItems.length} item${cartItems.length > 1 ? 's' : ''}) — ${formData.fullName.trim()}`,
-        fromName: 'BioCleanup Enquiry Bag',
-        name: formData.fullName.trim(),
-        email: formData.email.trim(),
-        phone: `+91 ${formData.phone.trim()}`,
-        message: fullMessage,
-        extraFields: {
-          'Enquiry Type': orderTypeLabel,
-          'Total Items': String(cartItems.reduce((acc, i) => acc + i.quantity, 0)),
-          'Estimated Total': `₹${grandTotal}`,
-          City: formData.city.trim(),
-          State: formData.state.trim() || 'Not specified',
-          Pincode: formData.pincode.trim() || 'Not specified'
+        subject: `🌿 BioCleanup Enquiry | ₹${grandTotal} (${totalUnits} Units) — ${formData.fullName.trim()}`,
+        fromName: 'BioCleanup Enquiry Desk',
+        replyTo: formData.email.trim(),
+        fields: {
+          '🌿 Enquiry Type': `${orderTypeLabel} (${totalUnits} Units)`,
+          '👤 Customer Name': formData.fullName.trim(),
+          '📧 Email': formData.email.trim(),
+          '📞 Phone / WhatsApp': `+91 ${formData.phone.trim()}`,
+          '📍 Delivery Location': fullLocation || 'Not provided',
+          '📦 Requested Products': quoteSummary,
+          ...(formData.notes.trim() ? { '💬 Customer Notes': formData.notes.trim() } : {})
         }
       });
 
