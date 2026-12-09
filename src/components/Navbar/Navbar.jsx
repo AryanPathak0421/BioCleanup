@@ -15,7 +15,7 @@ import { useWishlist } from '../../context/WishlistContext';
 
 export default function Navbar() {
   const { currentPage, pageParams, navigateTo, setIsSearchOpen, isMobileMenuOpen, setIsMobileMenuOpen } = useNavigation();
-  const { totalCount, subtotal, setIsCartOpen } = useCart();
+  const { totalCount, setIsCartOpen } = useCart();
   const { wishlistCount } = useWishlist();
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -39,8 +39,8 @@ export default function Navbar() {
   ];
 
   const announcementItems = [
-    "FREE SHIPPING ON ORDERS ABOVE ₹499",
-    "USE CODE BIOFIRST FOR 15% OFF YOUR FIRST ORDER",
+    "NO ONLINE PAYMENT REQUIRED • SEND INSTANT PRODUCT ENQUIRY",
+    "USE CODE BIOFIRST FOR 15% OFF • HOME & WHOLESALE QUOTES",
     "100% PLANT-DERIVED • KID & PET SAFE FORMULAS",
     "ZERO CHLORINE • ZERO PARABENS • ZERO PHOSPHATES"
   ];
@@ -155,11 +155,11 @@ export default function Navbar() {
               <User size={19} />
             </button>
 
-            {/* Cart Pill */}
+            {/* Enquiry List Pill */}
             <button
               onClick={() => setIsCartOpen(true)}
               className="flex items-center gap-2 bg-[#0F4C3A] hover:bg-[#196B52] text-white px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-md shadow-[#0F4C3A]/15 transition-all hover:scale-[1.02] active:scale-[0.98]"
-              aria-label="Shopping Cart"
+              aria-label="Enquiry List"
             >
               <div className="relative">
                 <ShoppingBag size={17} />
@@ -170,7 +170,7 @@ export default function Navbar() {
                 )}
               </div>
               <span className="hidden sm:inline text-xs font-bold tracking-tight">
-                ₹{subtotal}
+                {totalCount > 0 ? `Enquiry (${totalCount})` : 'Enquiry List'}
               </span>
             </button>
           </div>

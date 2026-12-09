@@ -151,31 +151,30 @@ export default function ProductCard({ product }) {
 
           <div className="flex items-center gap-1.5 shrink-0">
             <button
-              onClick={handleEnquire}
-              className="sm:hidden p-2.5 rounded-full border border-[#EAE4D8] bg-[#FAF8F4] text-[#0F4C3A] hover:bg-[#EFF6F2] transition"
-              aria-label="Send Enquiry"
-              title="Send Product Enquiry"
-            >
-              <Mail size={14} />
-            </button>
-            <button
               onClick={handleAddToCart}
               disabled={!product.inStock || isAdding}
-              className={`px-4 py-2.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${
+              className={`px-3 py-2.5 rounded-full text-[11px] font-bold border transition flex items-center gap-1 shrink-0 ${
                 isAdding
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-[#0F4C3A] hover:bg-[#196B52] text-white shadow-sm'
+                  ? 'bg-emerald-600 border-emerald-600 text-white'
+                  : 'bg-[#FAF8F4] hover:bg-[#EFF6F2] border-[#EAE4D8] text-[#0F4C3A]'
               }`}
+              title="Add to Enquiry List"
             >
               {isAdding ? (
                 <>
-                  <Check size={14} className="stroke-[3]" /> Added
+                  <Check size={13} className="stroke-[3]" /> Listed
                 </>
               ) : (
                 <>
-                  <ShoppingBag size={14} /> Add
+                  <ShoppingBag size={13} /> + List
                 </>
               )}
+            </button>
+            <button
+              onClick={handleEnquire}
+              className="px-4 py-2.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 shrink-0 bg-[#0F4C3A] hover:bg-[#196B52] text-white shadow-sm"
+            >
+              <Mail size={13} /> Enquire
             </button>
           </div>
         </div>

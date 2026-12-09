@@ -299,16 +299,23 @@ export default function Interactive3DProductStage() {
               </div>
 
               <button
-                onClick={() => handleAdd(activeProduct)}
+                onClick={() => setEnquiryProduct(activeProduct)}
                 className="btn btn-primary"
+              >
+                <Mail size={17} /> Send Enquiry
+              </button>
+
+              <button
+                onClick={() => handleAdd(activeProduct)}
+                className="btn btn-secondary"
               >
                 {addedId === activeProduct.id ? (
                   <>
-                    <Check size={17} /> Added to Bag
+                    <Check size={16} /> Added to List
                   </>
                 ) : (
                   <>
-                    <ShoppingBag size={17} /> Add to Bag
+                    <ShoppingBag size={16} /> + Enquiry List
                   </>
                 )}
               </button>
@@ -318,13 +325,6 @@ export default function Interactive3DProductStage() {
                 className="btn btn-outline"
               >
                 Full Details <ArrowRight size={16} />
-              </button>
-
-              <button
-                onClick={() => setEnquiryProduct(activeProduct)}
-                className="btn btn-secondary"
-              >
-                <Mail size={16} /> Enquire
               </button>
             </div>
           </div>

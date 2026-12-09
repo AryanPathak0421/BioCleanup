@@ -67,11 +67,6 @@ export default function ProductDetailsPage() {
     addToCart(product, quantity, true);
   };
 
-  const handleBuyNow = () => {
-    addToCart(product, quantity, false);
-    navigateTo('checkout');
-  };
-
   const handleShare = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
@@ -283,30 +278,22 @@ export default function ProductDetailsPage() {
                   </button>
                 </div>
 
-                {/* Add to Cart */}
+                {/* Add to Enquiry List */}
                 <button
                   onClick={handleAddToCart}
-                  className="btn btn-primary flex-1 py-3 text-sm font-bold shadow-lg"
+                  className="btn btn-secondary flex-1 py-3 text-sm font-bold"
                 >
-                  <ShoppingBag size={18} /> Add to Cart (₹{product.price * quantity})
+                  <ShoppingBag size={17} /> Add to Enquiry List (₹{product.price * quantity})
                 </button>
               </div>
 
-              {/* Buy Now & Product Enquiry CTAs */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  onClick={handleBuyNow}
-                  className="btn btn-accent w-full py-3 text-sm font-bold shadow-md"
-                >
-                  Instant Buy Now
-                </button>
-                <button
-                  onClick={() => setEnquiryProduct(product)}
-                  className="btn btn-secondary w-full py-3 text-sm font-bold"
-                >
-                  <Mail size={16} /> Enquire About Product
-                </button>
-              </div>
+              {/* Primary Direct Product Enquiry CTA */}
+              <button
+                onClick={() => setEnquiryProduct(product)}
+                className="btn btn-primary w-full py-3.5 text-sm font-bold shadow-lg"
+              >
+                <Mail size={17} /> Send Product Enquiry (No Online Payment)
+              </button>
 
               {/* Trust badges footer */}
               <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[11px] text-[#5C6E64]">

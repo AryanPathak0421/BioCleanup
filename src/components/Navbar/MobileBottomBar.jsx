@@ -68,7 +68,7 @@ export default function MobileBottomBar() {
             </span>
           )}
         </div>
-        <span className="text-[10px] tracking-tight font-semibold">Cart</span>
+        <span className="text-[10px] tracking-tight font-semibold">Enquiry</span>
       </button>
     </div>
   );

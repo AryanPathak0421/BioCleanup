@@ -48,7 +48,7 @@ export const CartProvider = ({ children }) => {
       return [...prev, { product, quantity }];
     });
 
-    showToast('Added to Cart', `${product.name} (${quantity} unit${quantity > 1 ? 's' : ''}) added.`, 'success');
+    showToast('Added to Enquiry List', `${product.name} (${quantity} unit${quantity > 1 ? 's' : ''}) added.`, 'success');
     if (openDrawer) {
       setIsCartOpen(true);
     }
@@ -58,7 +58,7 @@ export const CartProvider = ({ children }) => {
     const item = cartItems.find((i) => i.product.id === productId);
     setCartItems((prev) => prev.filter((i) => i.product.id !== productId));
     if (item) {
-      showToast('Item Removed', `${item.product.name} removed from your bag.`, 'info');
+      showToast('Item Removed', `${item.product.name} removed from your enquiry list.`, 'info');
     }
   };
 

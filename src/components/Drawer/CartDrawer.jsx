@@ -73,11 +73,11 @@ export default function CartDrawer() {
               <ShoppingBag size={16} />
             </div>
             <div>
-              <h3 className="font-display font-bold text-lg text-[#143D2B]">
-                Your Shopping Bag
+              <h3 className="font-display font-bold text-lg text-[#0F4C3A]">
+                Your Enquiry List
               </h3>
-              <span className="text-xs text-[#7A8E84]">
-                {cartItems.reduce((acc, item) => acc + item.quantity, 0)} items selected
+              <span className="text-xs text-[#5A6B63]">
+                {cartItems.reduce((acc, item) => acc + item.quantity, 0)} products selected
               </span>
             </div>
           </div>
@@ -120,9 +120,9 @@ export default function CartDrawer() {
                 <ShoppingBag size={30} />
               </div>
               <div className="flex flex-col gap-1">
-                <h4 className="font-display font-bold text-lg text-[#143D2B]">Your Bag is Empty</h4>
-                <p className="text-xs text-[#7A8E84] max-w-xs">
-                  Experience pure, plant-powered cleanliness without toxins. Add our best-selling cleaners to your bag!
+                <h4 className="font-display font-bold text-lg text-[#0F4C3A]">Your Enquiry List is Empty</h4>
+                <p className="text-xs text-[#5A6B63] max-w-xs">
+                  Add any BioCleanup product to your enquiry list and send a single email enquiry — no online payment needed.
                 </p>
               </div>
               <button
@@ -300,12 +300,12 @@ export default function CartDrawer() {
                 </span>
               </div>
 
-              <div className="flex justify-between text-sm font-extrabold text-[#143D2B] pt-2 border-t border-[#E5DFD3]">
-                <span>Total Amount</span>
+              <div className="flex justify-between text-sm font-extrabold text-[#0F4C3A] pt-2 border-t border-[#E5DFD3]">
+                <span>Estimated Quote</span>
                 <span className="text-base text-emerald-900">₹{grandTotal}</span>
               </div>
               <span className="text-[10px] text-[#7A8E84]">
-                Inclusive of all taxes &amp; GST
+                No online payment required • Pricing confirmed on enquiry
               </span>
             </div>
 
@@ -315,20 +315,20 @@ export default function CartDrawer() {
                 onClick={handleProceedCheckout}
                 className="w-full btn btn-primary py-3 rounded-2xl flex items-center justify-center gap-2 text-sm font-bold shadow-lg"
               >
-                Proceed to Checkout <ArrowRight size={16} />
+                Send Combined Enquiry <ArrowRight size={16} />
               </button>
 
               <button
                 onClick={handleGoToFullCart}
-                className="w-full text-center text-xs font-bold text-[#143D2B] hover:underline py-1"
+                className="w-full text-center text-xs font-bold text-[#0F4C3A] hover:underline py-1"
               >
-                View Detailed Cart Page →
+                View Full Enquiry List →
               </button>
             </div>
 
             <div className="flex items-center justify-center gap-2 text-[11px] text-[#7A8E84] pt-1">
               <ShieldCheck size={14} className="text-emerald-700" />
-              <span>Safe &amp; Encrypted 256-Bit SSL Checkout</span>
+              <span>Direct Email Enquiry via Web3Forms • Zero Payment</span>
             </div>
 
           </div>

@@ -52,9 +52,9 @@ export default function CartPage() {
       <div className="container py-16">
         <EmptyState
           icon={ShoppingBag}
-          title="Your Shopping Bag is Empty"
-          description="Looks like you haven't added any clean, plant-powered essentials to your cart yet."
-          actionText="Start Shopping"
+          title="Your Enquiry List is Empty"
+          description="Select any BioCleanup products to request a quote or place a direct email enquiry."
+          actionText="Browse Products"
           actionTarget="shop"
         />
       </div>
@@ -65,16 +65,16 @@ export default function CartPage() {
     <div className="container py-8 md:py-12 pb-24">
       <div className="flex items-center justify-between pb-6 border-b border-[#E5DFD3] mb-8">
         <div>
-          <span className="badge badge-leaf mb-1">Your Selected Essentials</span>
-          <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-[#143D2B]">
-            Shopping Bag ({cartItems.reduce((acc, i) => acc + i.quantity, 0)} Items)
+          <span className="badge badge-leaf mb-1">Enquiry Selection</span>
+          <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0F4C3A]">
+            Enquiry List ({cartItems.reduce((acc, i) => acc + i.quantity, 0)} Items)
           </h1>
         </div>
         <button
           onClick={() => navigateTo('shop')}
           className="text-xs font-bold text-emerald-800 hover:underline"
         >
-          ← Continue Shopping
+          ← Browse More Products
         </button>
       </div>
 
@@ -187,8 +187,8 @@ export default function CartPage() {
 
         {/* Right Column: Order Summary Card */}
         <div className="lg:col-span-4 bg-white rounded-3xl border border-[#E5DFD3] p-6 shadow-sm flex flex-col gap-5 sticky top-24">
-          <h3 className="font-display font-bold text-lg text-[#143D2B] pb-3 border-b border-[#F2ECE1]">
-            Order Summary
+          <h3 className="font-display font-bold text-lg text-[#0F4C3A] pb-3 border-b border-[#F2ECE1]">
+            Enquiry Summary
           </h3>
 
           {/* Coupon Code */}
@@ -276,12 +276,12 @@ export default function CartPage() {
               </span>
             </div>
 
-            <div className="flex justify-between text-base font-extrabold text-[#143D2B] pt-3 border-t border-[#E5DFD3]">
-              <span>Grand Total</span>
+            <div className="flex justify-between text-base font-extrabold text-[#0F4C3A] pt-3 border-t border-[#E5DFD3]">
+              <span>Estimated Value</span>
               <span className="text-xl text-emerald-950">₹{grandTotal}</span>
             </div>
             <span className="text-[10px] text-[#7A8E84]">
-              MRP includes all taxes and GST.
+              No online payment required — submit enquiry to confirm order.
             </span>
           </div>
 
@@ -290,12 +290,12 @@ export default function CartPage() {
             onClick={() => navigateTo('checkout')}
             className="btn btn-primary btn-lg w-full flex items-center justify-center gap-2 shadow-xl text-sm font-bold"
           >
-            Proceed to Checkout <ArrowRight size={18} />
+            Proceed to Send Enquiry <ArrowRight size={18} />
           </button>
 
           <div className="pt-2 text-center text-[11px] text-[#7A8E84] flex items-center justify-center gap-2">
             <ShieldCheck size={14} className="text-emerald-700" />
-            <span>Guaranteed Safe Checkout</span>
+            <span>Direct Email Enquiry • No Payment Required</span>
           </div>
 
         </div>

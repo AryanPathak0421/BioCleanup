@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Play, Pause, ShoppingBag, Check, Sparkles, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
+import { Play, Pause, Mail, Sparkles, Maximize2, X, Volume2, VolumeX } from 'lucide-react';
 import { products } from '../../data/products';
-import { useCart } from '../../context/CartContext';
 import { useNavigation } from '../../context/NavigationContext';
 
 const REEL_CONFIGS = [
@@ -289,8 +288,7 @@ function ReelCanvas({ product, theme, isPlaying, onProgress, large = false }) {
 }
 
 export default function WatchAndShopReels() {
-  const { addToCart } = useCart();
-  const { navigateTo } = useNavigation();
+  const { navigateTo, setEnquiryProduct } = useNavigation();
   const [playingMap, setPlayingMap] = useState({
     'reel-floor': true,
     'reel-dish': true,
@@ -298,7 +296,6 @@ export default function WatchAndShopReels() {
     'reel-hand': true
   });
   const [progressMap, setProgressMap] = useState({});
-  const [addedId, setAddedId] = useState(null);
   const [activeModalReel, setActiveModalReel] = useState(null);
   const [muted, setMuted] = useState(true);
 
@@ -307,11 +304,10 @@ export default function WatchAndShopReels() {
     setPlayingMap((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleQuickAdd = (product, e) => {
+  const handleQuickEnquire = (product, e) => {
     e.stopPropagation();
-    addToCart(product, 1, true);
-    setAddedId(product.id);
-    setTimeout(() => setAddedId(null), 900);
+    setActiveModalReel(null);
+    setEnquiryProduct(product);
   };
 
   return (
@@ -430,15 +426,10 @@ export default function WatchAndShopReels() {
                     </div>
                   </div>
                   <button
-                    onClick={(e) => handleQuickAdd(product, e)}
-                    className={`px-3 py-2 rounded-xl text-[11px] font-bold flex items-center gap-1 shrink-0 transition ${
-                      addedId === product.id
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-[#0F4C3A] hover:bg-[#196B52] text-white'
-                    }`}
+                    onClick={(e) => handleQuickEnquire(product, e)}
+                    className="px-3 py-2 rounded-xl text-[11px] font-bold flex items-center gap-1 shrink-0 transition bg-[#0F4C3A] hover:bg-[#196B52] text-white"
                   >
-                    {addedId === product.id ? <Check size={13} /> : <ShoppingBag size={13} />}
-                    {addedId === product.id ? 'Added' : 'Add'}
+                    <Mail size={13} /> Enquire
                   </button>
                 </div>
               </div>
@@ -512,10 +503,10 @@ export default function WatchAndShopReels() {
                   </p>
                 </div>
                 <button
-                  onClick={(e) => handleQuickAdd(activeModalReel.product, e)}
+                  onClick={(e) => handleQuickEnquire(activeModalReel.product, e)}
                   className="btn btn-primary btn-sm shrink-0"
                 >
-                  <ShoppingBag size={14} /> Add to Bag
+                  <Mail size={14} /> Enquire Now
                 </button>
               </div>
             </div>

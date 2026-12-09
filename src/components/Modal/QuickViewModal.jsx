@@ -22,12 +22,6 @@ export default function QuickViewModal() {
     setTimeout(() => setAdded(false), 800);
   };
 
-  const handleBuyNow = () => {
-    addToCart(quickViewProduct, qty, false);
-    setQuickViewProduct(null);
-    navigateTo('checkout');
-  };
-
   const handleViewFullProduct = () => {
     const id = quickViewProduct.id;
     setQuickViewProduct(null);
@@ -158,42 +152,34 @@ export default function QuickViewModal() {
                 </button>
               </div>
 
-              {/* Add to Cart */}
+              {/* Add to Enquiry List */}
               <button
                 onClick={handleAddToCart}
                 disabled={added}
-                className="btn btn-primary flex-1 py-2.5 text-xs font-bold"
+                className="btn btn-secondary flex-1 py-2.5 text-xs font-bold"
               >
                 {added ? (
                   <>
-                    <Check size={14} /> Added to Bag
+                    <Check size={14} /> Added to List
                   </>
                 ) : (
                   <>
-                    <ShoppingBag size={14} /> Add to Cart
+                    <ShoppingBag size={14} /> Add to Enquiry List
                   </>
                 )}
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                onClick={handleBuyNow}
-                className="btn btn-accent w-full py-2.5 text-xs font-bold"
-              >
-                Instant Buy Now (₹{quickViewProduct.price * qty})
-              </button>
-              <button
-                onClick={() => {
-                  const target = quickViewProduct;
-                  setQuickViewProduct(null);
-                  setEnquiryProduct(target);
-                }}
-                className="btn btn-secondary w-full py-2.5 text-xs font-bold"
-              >
-                <Mail size={14} /> Enquire Now
-              </button>
-            </div>
+            <button
+              onClick={() => {
+                const target = quickViewProduct;
+                setQuickViewProduct(null);
+                setEnquiryProduct(target);
+              }}
+              className="btn btn-primary w-full py-2.5 text-xs font-bold shadow-md"
+            >
+              <Mail size={14} /> Send Product Enquiry
+            </button>
 
             <button
               onClick={handleViewFullProduct}
